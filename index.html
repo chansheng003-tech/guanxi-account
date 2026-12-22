@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="theme-color" content="#0b0a08">
+  <meta name="theme-color" content="#ffffff">
   <title>冠希账号</title>
   <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
   <style>
@@ -91,9 +91,69 @@
     .detailSpecs span{padding:0;border:0}
     .detailTags:empty{display:none}
     .field{min-width:0}.field input{min-width:0;width:100%}
+    /* 首页 */
+    body.homePage{
+      --frame:linear-gradient(125deg,#bf902f 0%,#f0ce7c 26%,#699ee9 66%,#2464bc 100%);
+      --navy:#142b4b;--accent:#1659ae;--caption:#556984;
+      background:#fff;
+    }
+    .homePage .app{color:var(--navy)}
+    .homePage .app,.homePage .top,.homePage .bottomNav{background:#fff}
+    .homePage .watermark{opacity:.055}
+    .homePage .top,.homePage .bottomNav{border-color:#dce6f2}
+    .homePage .top::after,.homePage .bottomNav::before{
+      content:"";position:absolute;left:0;right:0;height:1px;background:var(--frame)
+    }
+    .homePage .top::after{bottom:-1px}
+    .homePage .bottomNav::before{top:-1px}
+    .homePage .brand,.homePage .heading strong,.homePage .name{color:var(--navy)}
+    .homePage .brand small,.homePage .cardScore,.homePage .cardViews strong{color:var(--accent)}
+    .homePage .manage,.homePage .hero,.homePage .card,.homePage .search{
+      border:1.5px solid transparent;
+      background:linear-gradient(white,white) padding-box,var(--frame) border-box;
+      color:var(--navy)
+    }
+    .homePage .manage{color:var(--accent);font-size:14px}
+    .homePage .hero{
+      background:linear-gradient(112deg,#fffaf0,#fff 46%,#edf5ff) padding-box,var(--frame) border-box;
+      box-shadow:0 5px 16px #234c8110;border-radius:17px
+    }
+    .homePage .hero h1{font-size:20px;color:var(--navy)}
+    .homePage .hero p,.homePage .heading span,.homePage .desc,.homePage .stats,
+    .homePage .cardViews,.homePage .empty,.homePage .filterTitle{color:var(--caption)}
+    .homePage .search{color:var(--accent);background-color:#fff}
+    .homePage .search input{background:transparent;color:var(--navy)}
+    .homePage .search input::placeholder{color:#677890}
+    .homePage .search:focus-within{box-shadow:0 0 0 3px #2464bc1a}
+    .homePage .filterbar,.homePage .filterPopover,.homePage .sortOption{
+      background:#fff;border-color:#e2eaf4;color:var(--navy)
+    }
+    .homePage .filterBtn{color:var(--navy)}
+    .homePage .filterBtn::after{color:#996b17}
+    .homePage .filterBtn.active,.homePage .sortOption.active{color:var(--accent)}
+    .homePage .optionTile{background:#f6f9fe;border-color:#dce6f2;color:var(--navy)}
+    .homePage .optionTile small{color:var(--caption)}
+    .homePage .optionTile.active{background:#eaf3ff;color:var(--accent);border-color:#4284d4}
+    .homePage .card{box-shadow:0 4px 12px #1636620d;display:flex;flex-direction:column;min-width:0}
+    .homePage .card .body{display:flex;flex-direction:column;flex:1}
+    .homePage .photo{background:#f1f5fb;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+    .homePage .region{background:#123d77ed;color:white;border:1px solid #ebc676}
+    .homePage .cardScore{font-size:11px}
+    .homePage .tag,.homePage .tag:nth-child(3){background:#eef5ff;border-color:#d4e6ff;color:#1a559d}
+    .homePage .tag:first-child{background:#fff8e7;border-color:#efd79a;color:#80550c}
+    .homePage .stats{border-color:#e5ecf5}
+    .homePage .cardViews{margin-bottom:9px}
+    .homePage .navTab{color:#566b84}
+    .homePage .navTab.active{color:var(--accent)}
+    .homePage .notice{background:#fff8e7;border-color:#ead39f;color:#775316}
+    .homePage .card.unpublished .name::after{color:#885d0a}
+    .cardFee,.introductionFee{background:#fff2f2;border-color:#ffd1d1;color:#c41d2a}
+    .cardFee strong,.introductionFee strong{color:#d21325;font-size:16px;font-weight:850}
+    .homePage .cardFee{margin-top:auto;align-self:flex-start}
+    .introductionFee strong{font-size:19px}
   </style>
 </head>
-<body>
+<body class="homePage">
 <div class="watermark" aria-hidden="true"><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span><span>冠希账号</span></div>
 <div class="app">
   <header class="top"><div class="brand">冠希账号<small>冠希账号 · MINI APP</small></div><button class="manage" id="manageBtn">管理</button></header>
@@ -265,6 +325,10 @@ function render(){
   if(tagFilter!=="不限"&&!profiles.some(p=>p.tags?.includes(tagFilter)))tagFilter="不限";
   updateFilterLabels();
   const isHome=currentTab==="home";
+  if(document.body.classList.contains("homePage")!==isHome){
+    document.body.classList.toggle("homePage",isHome);
+    syncTheme();
+  }
   [document.querySelector(".hero"),document.querySelector(".search"),$("filterbar"),$("filterPopover"),$("notice")].forEach(el=>el?.classList.toggle("hidden",!isHome));
   $("headingTitle").textContent=({home:"账号服务列表",reviews:"评价",popular:"热度榜",customers:"氪金榜",favorites:"我的收藏",me:"我的"})[currentTab]||"账号服务列表";
   $("cards").classList.toggle("single",currentTab==="reviews"||currentTab==="me");
@@ -506,7 +570,13 @@ document.addEventListener("contextmenu",e=>{if(e.target instanceof Element&&e.ta
 document.addEventListener("dragstart",e=>{if(e.target instanceof Element&&e.target.closest("img"))e.preventDefault()});$("adminContent").addEventListener("click",e=>{const mainImage=e.target.closest("#detailMainImage");if(mainImage)return;const step=e.target.closest("[data-gallery-step]");if(step){setDetailPhoto(Number($("detailMainImage")?.dataset.photoIndex||0)+Number(step.dataset.galleryStep));return}const thumb=e.target.closest(".thumb[data-photo-index]");if(thumb){setDetailPhoto(Number(thumb.dataset.photoIndex));return}const action=e.target.closest("[data-detail-action]")?.dataset.detailAction;if(action==="contact")openContactAccount();if(action==="favorite"){if(favoriteIds.has(activeProfileId))favoriteIds.delete(activeProfileId);else favoriteIds.add(activeProfileId);try{localStorage.setItem("gx-escort-favorites",JSON.stringify([...favoriteIds]))}catch{}renderProfileDetail(activeProfileId)}});
 let galleryTouchStart=null;$("adminContent").addEventListener("touchstart",e=>{if(!e.target.closest(".detailMain")){galleryTouchStart=null;return}const t=e.changedTouches[0];galleryTouchStart={x:t.clientX,y:t.clientY}},{passive:true});$("adminContent").addEventListener("touchend",e=>{if(!galleryTouchStart)return;const start=galleryTouchStart;galleryTouchStart=null;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)setDetailPhoto(Number($("detailMainImage")?.dataset.photoIndex||0)+(dx<0?1:-1))},{passive:true});
 $("manageBtn").onclick=openAdmin;$("closeBtn").onclick=closeOverlay;$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closeOverlay()});
-if(window.Telegram?.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();try{Telegram.WebApp.setHeaderColor("#0b0a08");Telegram.WebApp.setBackgroundColor("#0b0a08")}catch{}}
+function syncTheme(){
+  const color=currentTab==="home"?"#ffffff":"#0b0a08";
+  document.querySelector('meta[name="theme-color"]').content=color;
+  const tg=window.Telegram?.WebApp;
+  try{tg?.setHeaderColor?.(color);tg?.setBackgroundColor?.(color)}catch{}
+}
+if(window.Telegram?.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();syncTheme()}
 loadProfiles().then(handleAuthRedirect);
 </script>
 </body>
